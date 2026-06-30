@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APRS: Seek to Segment</title>
+<meta name="description" content="PanoSeeker — a memory-augmented vision-language agent for Active Panoramic Referring Segmentation (APRS). ECCV 2026, Fudan University.">
+<meta property="og:title" content="Seek to Segment: Active Perception for Panoramic Referring Segmentation">
+<meta property="og:description" content="PanoSeeker — a memory-augmented vision-language agent for Active Panoramic Referring Segmentation. ECCV 2026.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/jpeg" href="assets/fudancvl.png">
+  <link rel="apple-touch-icon" href="static/images/fudancvl.png">
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="inner">
+    <span class="brand"><span class="mark">▙</span> APRS</span>
+    <div class="links">
+      <a href="#overview">Overview</a>
+      <a href="#task">Task</a>
+      <a href="#method">Method</a>
+      <a href="#demo">Demo</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#citation">Citation</a>
+      <a class="gh" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="badges">
+    <span class="badge eccv">★ ECCV 2026</span>
+    <span class="badge">Fudan University</span>
+    <span class="badge">Embodied AI · Active Perception</span>
+  </div>
+  <h1>Seek to Segment: Active Perception for Panoramic Referring Segmentation</h1>
+  <p class="sub">A vision-language agent that explores 360° scenes to find &amp; segment what you describe.</p>
+
+  <div class="authors">
+    <a href="https://henghuiding.com/group/" target="_blank" rel="noopener">Song Tang</a>,
+    <a href="https://henghuiding.com/group/" target="_blank" rel="noopener">Shuming Hu</a>,
+    <a href="https://henghuiding.com/group/" target="_blank" rel="noopener">Xincheng Shuai</a>,
+    <a href="https://henghuiding.com/" target="_blank" rel="noopener">Henghui Ding</a><sup>&#9993;</sup>,
+    <a href="https://scholar.google.com/citations?user=f3_FP8AAAAAJ&hl=en" target="_blank" rel="noopener">Yu-Gang Jiang</a><sup>&#9993;</sup>
+  </div>
+  <p class="affil">Fudan University</p>
+  <p class="affil"><span class="corr">&#9993;</span> Corresponding authors</p>
+
+  <div class="links-row">
+    <a class="btn" href="https://henghuiding.com/APRS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.96 7.96 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.84 2h2.95c.34 1.27.8 2.47 1.38 3.56A8 8 0 0 1 5.1 16zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A15.7 15.7 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.27 5.56c.58-1.09 1.04-2.29 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.96 7.96 0 0 1 0 4h-3.38z"/></svg>Project Page</a>
+    <a class="btn light soon" href="#"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.5V8h4.5L14 3.5z"/></svg>Paper (soon)</a>
+    <a class="btn light soon" href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v3H4zM4 10h16v3H4zM4 16h10v3H4z"/></svg>arXiv (soon)</a>
+    <a class="btn" href="https://github.com/FudanCVL/APRS" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code (soon)</a>
+    <a class="btn light soon" href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4zm2 3v2h12V7H6zm0 4v2h8v-2H6z"/></svg>Dataset (soon)</a>
+  </div>
+</header>
+
+<!-- TEASER -->
+<div class="wrap">
+  <div class="figure wide" data-fig="assets/task.png" data-alt="APRS task teaser">
+    <div class="placeholder">
+      <div class="pic">🧭🌐</div>
+      <div>Teaser figure — run <code>scripts/build_figures.sh</code> to insert <code>assets/task.png</code></div>
+    </div>
+    <p class="cap"><b>Active Panoramic Referring Segmentation (APRS).</b> An agent searches for and segments a target (e.g., the <i>“floor cabinet opposite the bed”</i>) within a continuous 360° environment, iteratively adjusting its camera pose (θ, φ) to reason about cross-view spatial relations before producing a mask.</p>
+  </div>
+</div>
+
+<!-- OVERVIEW / ABSTRACT -->
+<section class="section wrap" id="overview">
+  <div class="tldr">
+    <b>TL;DR&nbsp;—</b> We turn referring segmentation from <i>passive</i> (one fixed image) into <i>active</i> (explore a full 360° sphere). Our agent <b>PanoSeeker</b> uses an explicit spatial memory, <b>EgoSphere</b>, to plan efficient, non-redundant searches, reaching <b>75.4% Success Rate</b> and <b>0.57 SPL</b> while outperforming GPT-5.2 with far fewer steps.
+  </div>
+  <span class="kicker">Overview</span>
+  <h2>From passive observation to active 360° perception</h2>
+  <div class="prose" style="margin-top:18px">
+    <p>Existing referring image segmentation (RIS) models passively process static images captured from fixed perspectives, limiting their applicability in Embodied AI, where agents must perform active perception in continuous 360° environments. To bridge this gap, we introduce a novel task: <b>Active Panoramic Referring Segmentation (APRS)</b>, where an agent adjusts its viewing direction (Δθ, Δφ) to explore the 360° scene, seeking the object specified by a user instruction for segmentation.</p>
+    <p>To tackle this challenge, we propose <b>PanoSeeker</b>, a memory-augmented agent for efficient APRS. Rather than relying on heuristic scanning, PanoSeeker integrates a Vision-Language Model with <b>EgoSphere</b> — an explicit spatial visual memory. By progressively integrating sequential local observations into a unified 360° representation, EgoSphere enables the agent to plan efficient, non-redundant search trajectories. Once the target is found, the agent performs active viewpoint alignment and outputs the segmentation mask.</p>
+    <p>We curate an expert-annotated search trajectory dataset with memory timelines for Supervised Fine-Tuning, followed by Reinforcement Learning post-training to explicitly optimize exploration efficiency. Extensive experiments on our new APRS benchmark show that PanoSeeker achieves superior search efficiency and segmentation accuracy, significantly outperforming adapted state-of-the-art baselines.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">4,971</div><div class="l">Unique 360° scenes</div></div>
+    <div class="stat"><div class="n">7,420</div><div class="l">Annotated samples</div></div>
+    <div class="stat"><div class="n">75.4%</div><div class="l">Success Rate</div></div>
+    <div class="stat"><div class="n">0.57</div><div class="l">SPL (efficiency)</div></div>
+  </div>
+</section>
+
+<!-- CONTRIBUTIONS -->
+<section class="section wrap">
+  <span class="kicker">Contributions</span>
+  <h2>What's new</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="fi">🎯</div>
+      <div>
+        <h3>The APRS Task &amp; Benchmark</h3>
+        <p>A novel task requiring agents to actively explore 360° environments to seek and segment targets from language. The benchmark spans 4,971 diverse indoor/outdoor scenes with four types of spatial referring expressions and comprehensive evaluation protocols.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="fi">🧠</div>
+      <div>
+        <h3>PanoSeeker + EgoSphere</h3>
+        <p>A memory-augmented vision-language agent that builds an explicit, geometrically-consistent 360° spatial memory (EgoSphere) to plan efficient, non-redundant searches — turning exploration into a visual “fill-in-the-blank” task on the panorama.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="fi">📈</div>
+      <div>
+        <h3>Trajectory Data + RL Training</h3>
+        <p>An expert-annotated search trajectory dataset with memory timelines for SFT, followed by GRPO-based Reinforcement Learning with efficiency and terminal rewards to explicitly optimize exploration efficiency.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="fi">🏆</div>
+      <div>
+        <h3>State-of-the-Art Results</h3>
+        <p>PanoSeeker outperforms strong static, heuristic, and VLM-agent baselines (incl. GPT-5.2 and Gemini-3) across success rate, search efficiency, and segmentation quality on the APRS benchmark.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASK / BENCHMARK -->
+<section class="section wrap" id="task">
+  <span class="kicker">Benchmark</span>
+  <h2>The APRS dataset</h2>
+  <p class="lead">Large-scale panoramic scenes with spatially grounded instructions — no costly 3D reconstruction required. The agent perceives a 120°×90° field of view and turns in 30° increments.</p>
+  <h3 style="font-size:1.05rem;margin-bottom:12px">Four types of spatial referring expressions</h3>
+  <div class="exprs">
+    <div class="expr ego">
+      <span class="tag ego">EGO</span>
+      <h3>Egocentric</h3>
+      <p>Relative to the agent's orientation. <i>“Turn right to find the sofa.”</i></p>
+    </div>
+    <div class="expr uniq">
+      <span class="tag uniq">UNIQ</span>
+      <h3>Unique-Attribute</h3>
+      <p>Distinctive visual attribute. <i>“The yellow floor lamp in the room.”</i></p>
+    </div>
+    <div class="expr allo">
+      <span class="tag allo">ALLO</span>
+      <h3>Allocentric</h3>
+      <p>Relative to anchor objects. <i>“The chair opposite the sofa.”</i></p>
+    </div>
+    <div class="expr multi">
+      <span class="tag multi">MULTIHOP</span>
+      <h3>Multi-hop</h3>
+      <p>Multi-step compositional reasoning. <i>“Turn around and find the chair next to the table.”</i></p>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section wrap" id="method">
+  <span class="kicker">Method</span>
+  <h2>How PanoSeeker works</h2>
+  <p class="lead">A VLM reasons over the local view, the instruction, and an explicit 360° memory — then acts.</p>
+  <div class="figure" data-fig="assets/method.png" data-alt="PanoSeeker framework">
+    <div class="placeholder">
+      <div class="pic">🗺️</div>
+      <div>Method figure — run <code>scripts/build_figures.sh</code> to insert <code>assets/method.png</code></div>
+    </div>
+    <p class="cap"><b>PanoSeeker framework.</b> The VLM fuses the current view V<sub>t</sub>, instruction I, and EgoSphere memory M<sub>t</sub> to predict a viewpoint move (Δθ<sub>t</sub>, Δφ<sub>t</sub>) or <code>[STOP]</code>. On stop, an Active Alignment &amp; Segmentation module realigns the target and produces the mask. Training combines SFT on expert trajectories with GRPO using efficiency (R<sub>eff</sub>) and terminal (R<sub>term</sub>) rewards.</p>
+  </div>
+  <div class="flow">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>EgoSphere Memory</h3>
+      <p>Sequential local views are inverse-gnomonic-projected onto a unified ERP canvas, annotated with a crosshair, lat-long grid, and the visited trajectory — giving the agent a persistent global map and preventing dead loops.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Active Search (SFT + RL)</h3>
+      <p>Qwen3-VL-8B is fine-tuned on expert trajectories, then optimized with GRPO. Efficiency rewards push the agent toward the shortest geodesic path; terminal rewards grant a bonus on successful, accurate stops.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Align &amp; Segment</h3>
+      <p>On <code>[STOP]</code>, the VLM grounds a bounding box; an SAM-3-based module performs concurrent center-seeking, tracking, and segmentation to produce a stable, accurate mask.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE DEMO -->
+<section class="section wrap" id="demo">
+  <span class="kicker">Try it live</span>
+  <h2>360° Active Search — playable demo</h2>
+  <p class="lead">Pick a <b>real scene</b> and drag inside the panorama to look around, just like PanoSeeker exploring. Each view is <b>back-projected onto the EgoSphere memory map</b> in real time — watch the 360° canvas paint itself in with the true curved field-of-view footprint. Center the target to “find &amp; segment” it, or hit <b>Auto-Search</b> to let the agent do it.</p>
+
+  <div class="demo-tabs">
+    <button class="demo-tab active" data-i="0"><span class="tn">Modern loft</span><span class="tab-type uniq">UNIQ</span></button>
+    <button class="demo-tab" data-i="1"><span class="tn">Santorini</span><span class="tab-type ego">EGO</span></button>
+    <button class="demo-tab" data-i="2"><span class="tn">Classic room</span><span class="tab-type allo">ALLO</span></button>
+    <button class="demo-tab" data-i="3"><span class="tn">Lounge</span><span class="tab-type multi">MULTIHOP</span></button>
+  </div>
+
+  <div class="demo-stage">
+    <div class="viewer" id="viewer">
+      <canvas id="view"></canvas>
+      <div class="hud-top">
+        <span class="hud-chip">🎯 <span class="q" id="instr">“Find the orange armchair.”</span></span>
+      </div>
+      <div class="reticle"></div>
+      <div class="hud-status" id="status"><span class="dot"></span><span id="statusTxt">Exploring…</span></div>
+      <div class="hud-hint">drag to look around</div>
+    </div>
+
+    <div class="panel">
+      <div class="box">
+        <h4>🌐 EgoSphere Memory — live back-projection</h4>
+        <div class="minimap"><canvas id="mini"></canvas></div>
+        <div class="mm-legend">
+          <span><i style="background:#22d3ee"></i>current FoV footprint</span>
+          <span><i style="background:#2563eb"></i>crosshair</span>
+          <span><i style="background:#f59e0b"></i>trajectory</span>
+          <span><i style="background:#16a34a"></i>target</span>
+          <span><i style="background:#1b2030"></i>unexplored</span>
+        </div>
+      </div>
+      <div class="box">
+        <h4>📊 Live episode</h4>
+        <div class="metric-row"><span>Coverage explored</span><b id="mCov">0%</b></div>
+        <div class="metric-row"><span>Steps / turns</span><b id="mSteps">0</b></div>
+        <div class="metric-row"><span>Distance to target</span><b id="mDist">—</b></div>
+        <div class="demo-btns">
+          <button class="demo-btn go" id="btnAuto">▶ Auto-Search</button>
+          <button class="demo-btn" id="btnReset">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">The search process is illustrative — the active alignment and segmentation stages are omitted.</p>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="section wrap" id="leaderboard">
+  <span class="kicker">Results</span>
+  <h2>State-of-the-art on the APRS benchmark</h2>
+  <p class="lead">PanoSeeker leads on success, efficiency, and segmentation quality — with the fewest active steps among agents.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th><th>Memory</th>
+          <th>SR (%) <span class="up">↑</span></th>
+          <th>AS <span class="up">↓</span></th>
+          <th>SPL <span class="up">↑</span></th>
+          <th>mIoU (%) <span class="up">↑</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="6">Static Methods (direct panorama input)</td></tr>
+        <tr><td>LISA <span class="up">CVPR'24</span></td><td>—</td><td>64.1</td><td>1.0*</td><td>—</td><td>44.5</td></tr>
+        <tr><td>VisionReasoner <span class="up">ICLR'26</span></td><td>—</td><td>66.2</td><td>1.0*</td><td>—</td><td>47.7</td></tr>
+        <tr class="group"><td colspan="6">Heuristic Methods (pre-defined scanning)</td></tr>
+        <tr><td>VisionReasoner <span class="up">ICLR'26</span></td><td>—</td><td>49.5</td><td>4.9</td><td>0.26</td><td>39.9</td></tr>
+        <tr class="group"><td colspan="6">VLM-based Agents (active exploration)</td></tr>
+        <tr><td>Qwen3-VL-30B-Thinking</td><td>Text Log</td><td>62.9</td><td>8.0</td><td>0.29</td><td>51.0</td></tr>
+        <tr><td>Gemini-3-Flash</td><td>Text Log</td><td>64.9</td><td>6.8</td><td>0.31</td><td>51.4</td></tr>
+        <tr><td>GPT-5.2</td><td>Text Log</td><td>69.1</td><td>6.2</td><td>0.36</td><td>53.2</td></tr>
+        <tr class="ours"><td>PanoSeeker (Ours)</td><td>EgoSphere</td><td>75.4</td><td>4.8</td><td>0.57</td><td>55.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">SR: Success Rate · AS: Average Steps · SPL: Success weighted by Path Length · mIoU: mean IoU. *Static methods process the panorama in a single pass (AS=1), so SPL is not applicable. PanoSeeker improves SPL by ~58% over GPT-5.2 (0.57 vs. 0.36) using only 4.8 steps.</p>
+
+  <div class="figure" data-fig="assets/qualitative.png" data-alt="Qualitative results" style="margin-top:30px">
+    <div class="placeholder">
+      <div class="pic">🖼️</div>
+      <div>Qualitative results — run <code>scripts/build_figures.sh</code> to insert <code>assets/qualitative.png</code></div>
+    </div>
+    <p class="cap"><b>Qualitative results.</b> Red dots mark initial viewpoints; blue boxes highlight the final targets found by PanoSeeker. The EgoSphere is built step-by-step as the agent explores the 360° scene.</p>
+  </div>
+</section>
+
+<!-- CITATION -->
+<section class="section wrap" id="citation">
+  <span class="kicker">Citation</span>
+  <h2>BibTeX</h2>
+  <div class="bibtex" style="margin-top:16px">
+    <button class="copy" onclick="copyBib()">Copy</button>
+    <pre id="bib">@inproceedings{APRS,
+  title     = {Seek to Segment: Active Perception for Panoramic Referring Segmentation},
+  author    = {Tang, Song and Hu, Shuming and Shuai, Xincheng and Ding, Henghui and Jiang, Yu-Gang},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <p>Project page for <b>Seek to Segment</b> · ECCV 2026 · Fudan University.</p>
+  <p style="margin-top:6px">© <a href="https://github.com/FudanCVL" target="_blank">FudanCVL</a> | Last updated: 30/06/2026</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/pano-data.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>
